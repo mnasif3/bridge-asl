@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridge | Delete Entry</title>
+    <link rel="stylesheet" href="{% static 'communication/css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'home' %}" class="logo">Bridge.</a>
+</header>
+
+<main class="form-container">
+    <span class="eyebrow">CONFIRM ACTION</span>
+    <h1>Delete vocabulary entry?</h1>
+
+    <p class="hero-description">
+        Are you sure you want to delete "{{ entry.term }}"?
+        This action cannot be undone.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-actions">
+            <button type="submit" class="delete-button">
+                Yes, Delete
+            </button>
+
+            <a href="{% url 'vocabulary' %}" class="cancel-link">
+                Cancel
+            </a>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridge | Personal Vocabulary</title>
+    <link rel="stylesheet" href="{% static 'communication/css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'home' %}" class="logo">Bridge.</a>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'vocabulary' %}">Vocabulary</a>
+    </nav>
+</header>
+
+<main class="section">
+    <div class="vocabulary-heading">
+        <div>
+            <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+            <h1>Personal Vocabulary</h1>
+            <p class="hero-description">
+                Keep useful words, expressions, and personal signing
+                conventions together in one place.
+            </p>
+        </div>
+
+        <a href="{% url 'vocabulary_add' %}" class="hero-button">
+            + Add Entry
+        </a>
+    </div>
+
+    <div class="vocabulary-list">
+        {% for entry in entries %}
+            <article class="vocabulary-card">
+                <div class="vocabulary-card-heading">
+                    <div>
+                        <h2>{{ entry.term }}</h2>
+                        <span class="status">
+                            {{ entry.get_category_display }}
+                        </span>
+                        <span class="status">
+                            {{ entry.get_entry_type_display }}
+                        </span>
+                    </div>
+                </div>
+
+                <p>{{ entry.description }}</p>
+
+                {% if entry.demonstration_url %}
+                    <p class="entry-link">
+                        <a href="{{ entry.demonstration_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View demonstration ↗
+                        </a>
+                    </p>
+                {% endif %}
+
+                {% if entry.notes %}
+                    <p class="entry-notes">
+                        <strong>Notes:</strong> {{ entry.notes }}
+                    </p>
+                {% endif %}
+
+                <div class="entry-actions">
+                    <a href="{% url 'vocabulary_edit' entry.id %}">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'vocabulary_delete' entry.id %}">
+                        Delete
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <h2>Your vocabulary collection is empty.</h2>
+                <p>Add your first word or expression to get started.</p>
+                <a href="{% url 'vocabulary_add' %}" class="hero-button">
+                    Add Your First Entry
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <p class="vocabulary-disclaimer">
+        Personal entries are user-added conventions, not automatically
+        recognized or verified standard ASL signs.
+    </p>
+</main>
+
+<footer>
+    © 2026 Bridge Project · Developed by Marina Nasif
+</footer>
+
+</body>
+</html>

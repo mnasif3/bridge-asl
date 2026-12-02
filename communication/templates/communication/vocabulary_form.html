@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridge | {{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'communication/css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'home' %}" class="logo">Bridge.</a>
+    <nav class="nav-links">
+        <a href="{% url 'vocabulary' %}">Back to Vocabulary</a>
+    </nav>
+</header>
+
+<main class="form-container">
+    <span class="eyebrow">PERSONAL VOCABULARY</span>
+    <h1>{{ page_title }}</h1>
+    <p class="hero-description">
+        Add a word, expression, or personal signing convention.
+    </p>
+
+    <form method="post" class="vocabulary-form">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="hero-button">
+                Save Entry
+            </button>
+
+            <a href="{% url 'vocabulary' %}" class="cancel-link">
+                Cancel
+            </a>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>
