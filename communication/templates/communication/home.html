@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridge | Communication Without Barriers</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #17233b;
+        }
+
+        header {
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #3157a4;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px 65px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #647087;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            max-width: 1050px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: #3157a4;
+        }
+
+        .card p {
+            color: #647087;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eaf0ff;
+            color: #3157a4;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #7b8494;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Bridge.</div>
+        <span>Communication Without Barriers</span>
+    </header>
+
+    <section class="hero">
+        <span class="tag">A two-way ASL communication project</span>
+        <h1>Connecting communication,<br>one conversation at a time.</h1>
+        <p>
+            Bridge is a web application designed to support communication
+            between American Sign Language (ASL) users and English speakers.
+            It aims to make everyday conversations more accessible through
+            sign recognition, visual demonstrations, and personalized vocabulary.
+        </p>
+    </section>
+
+    <section class="features">
+        <div class="card">
+            <span class="tag">ASL to English</span>
+            <h2>Sign Recognition</h2>
+            <p>
+                Use a webcam to recognize a limited set of supported signs
+                and display suggested English meanings for confirmation.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">English to ASL</span>
+            <h2>Visual Sign Guide</h2>
+            <p>
+                Explore recorded ASL demonstrations that match supported
+                English words and phrases.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Conversation</span>
+            <h2>Conversation Mode</h2>
+            <p>
+                View original messages and their translations together
+                to help both people follow the conversation.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        Bridge is a developing prototype. It is not a replacement
+        for qualified sign language interpreters.
+    </footer>
+
+</body>
+</html>
